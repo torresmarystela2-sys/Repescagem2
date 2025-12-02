@@ -1,0 +1,54 @@
+# ============================================================
+# ETAPA 1 — Criar o repositório
+# ============================================================
+
+mkdir aula-git
+cd aula-git
+git init
+
+
+# ============================================================
+# ETAPA 2 — Adicionar arquivo e fazer commit
+# ============================================================
+
+echo "Primeiro arquivo" > arquivo.txt
+
+git status
+
+git add arquivo.txt
+
+git commit -m "Primeiro commit"
+
+
+# ============================================================
+# ETAPA 3 — Histórico e alterações
+# ============================================================
+
+git log --oneline
+
+echo "Nova linha" >> arquivo.txt
+
+git diff
+
+
+# ============================================================
+# ETAPA 4 — Trabalhando com Branches
+# ============================================================
+
+git branch nova-feature
+git checkout nova-feature
+
+echo "Linha da nova branch" >> arquivo.txt
+
+git add arquivo.txt
+git commit -m "Alteração na nova branch"
+
+
+# ============================================================
+# ETAPA 5 — Conectar ao GitHub
+# (crie o repositório manualmente antes no GitHub)
+# ============================================================
+
+git remote add origin https://github.com/<usuario>/aula-git.git
+git branch -M main
+git push -u origin main
