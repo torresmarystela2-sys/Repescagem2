@@ -1,0 +1,93 @@
+# ============================================================
+# ETAPA 1 — Criar repositório de prática e arquivo inicial
+# ============================================================
+
+# Clona o repositório criado no GitHub
+git clone https://github.com/<usuario>/ci-cd-teste.git
+cd ci-cd-teste
+
+# Cria um arquivo Python simples
+echo "print('Hello CI/CD!')" > main.py
+
+# Faz commit inicial
+git add .
+git commit -m "Arquivo inicial"
+git push origin main
+
+
+# ============================================================
+# ETAPA 2 — Criar workflow do GitHub Actions
+# ============================================================
+
+# Cria diretório e arquivo do workflow
+mkdir -p .github/workflows
+cat > .github/workflows/teste.yml << 'EOF'
+name: Teste CI
+
+on:
+  push:
+    branches: [ "main" ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout do código
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      - name: Executar script
+        run: python main.py
+EOF
+
+# Commit do workflow
+git add .github/workflows/teste.yml
+git commit -m "Adiciona workflow de teste"
+git push origin main
+
+
+# ============================================================
+# ETAPA 3 — Adicionar testes automatizados
+# ============================================================
+
+# Cria arquivo de testes com pytest
+cat > test_sample.py << 'EOF'
+def test_soma():
+    assert 1 + 1 == 2
+EOF
+
+# Atualiza workflow para rodar pytest
+cat > .github/workflows/teste.yml << 'EOF'
+name: Teste CI
+
+on:
+  push:
+    branches: [ "main" ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout do código
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      - name: Instalar dependências
+        run: pip install pytest
+
+      - name: Executar testes
+        run: pytest -v
+EOF
+
+# Commit final
+git add .
+git commit -m "Adiciona testes automatizados com pytest"
+git push origin main
